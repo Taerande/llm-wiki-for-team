@@ -51,9 +51,9 @@ rm -rf .git && git init
 
 **이게 wiki-init의 핵심.** `wiki-setting.yaml` 경로의 원본을 실제로 훑어보고(읽기 전용), 이 프로젝트에 맞는 구조를 *제안*한다. 고정 틀을 강요하지 마라 — **코드 모양을 보고 맞는 틀을 제안**한다.
 
-1. **도메인 제안** — 원본 구조를 보고 최상위 분류를 제안. 예: Vue/React + API 서버가 보이면 `front-end`/`back-end`/`service`(cross-domain 허브). 라이브러리·데이터 파이프라인·인프라 등 다른 모양이면 그에 맞게(`sdk`/`pipelines`/`ops` 등). **한 번에 하나씩 묻고 추천 답을 단다.**
+1. **도메인 제안** — 원본 구조를 보고 최상위 분류를 제안. **원본이 코드가 아니어도 된다** — 문서·자료가 사는 구조를 본다. 예: Vue/React+API면 `front-end`/`back-end`/`service`; 데이터 파이프라인이면 `sdk`/`pipelines`/`ops`; **마케팅이면 `campaign`/`content`/`channel`; CS면 `playbook`/`policy`/`product-knowledge`.** **한 번에 하나씩 묻고 추천 답을 단다.**
 2. **page type 제안** — **부록 A §2**의 권장 기본 세트에서 출발해, 이 프로젝트에 안 맞는 건 빼고 필요한 건 더한다. 특정 type에 작성 규약(예: 서사형은 다이어그램 필수)이 필요하면 `SCHEMA.md` §4에 적는다.
-3. **도메인 용어 사전** — 코드의 enum·i18n 키·상수에서 핵심 용어를 추출해 제안("코드에서 `xxx_status` enum을 봤는데 이렇게 정리할까요?"). 헷갈리는 쌍(단계가 다른 개념)이 있으면 혼동 쌍으로 명시.
+3. **도메인 용어 사전** — 원본에서 핵심 용어를 추출해 제안 — 코드 enum·i18n이든, 용어집·브랜드 가이드·정책 문서·CS 매크로든. (`xxx_status` enum은 SW 예시일 뿐.) 헷갈리는 쌍(단계가 다른 개념)이 있으면 혼동 쌍으로 명시.
 4. **(선택) 플랫폼/UX 특이성** — 모바일 vs PC, 티어 등 본질적으로 다른 모드가 있으면 §4에 규약, 없으면 그 절 삭제.
 
 > grill처럼 **3~5턴 안에**, 매 턴 추천과 함께. 사용자가 "알아서 해"라고 하면 합리적 기본값으로 채우되 확정 전에 요약해 보여준다.
@@ -92,8 +92,11 @@ rm -rf .git && git init
 
 ## 1. 도메인 (고정)
 
-위키 최상위 분류. 보통 코드/조직 구조를 따른다. 두 도메인에 걸치는 사실은 cross-domain 허브 하나로 모은다.
-(흔한 SW 기본형: `front-end` / `back-end` / `service`(허브). 라이브러리·데이터·인프라면 그에 맞게.)
+위키 최상위 분류. **조직/일이 사는 구조를 따른다 — SW 조직이 아니어도 된다.** 두 도메인에 걸치는 사실은 cross-domain 허브 하나로 모은다.
+- SW 제품: `front-end` / `back-end` / `service`(허브)
+- 마케팅: `campaign` / `content` / `channel` / `brand`(허브)
+- CS: `playbook` / `policy` / `product-knowledge` / `voice-of-customer`(허브)
+- 그 외: 코드든 캠페인이든 티켓이든, 원본이 사는 구조대로.
 
 | 폴더 (`pages/...`) | 포함 | 주 담당 | SSOT |
 |---|---|---|---|
@@ -105,24 +108,25 @@ rm -rf .git && git init
 
 ## 2. page type
 
-아래는 SW 제품 권장 기본 세트 — 안 쓰는 건 지우고 필요한 건 더해라(새 type 도입은 사용자 승인 후).
+아래는 **예시 세트**다 — 조직 언어로 갈아끼워라(새 type 도입은 사용자 승인 후). 핵심은 type 이름이 아니라 §0 원칙(녹여넣기·분해·거울)이다.
 
 | type | prefix | 도메인 | 한 줄 |
 |---|---|---|---|
-| `concept` | `concept-` | 임의 | **코드에 적용된** 큰 개념 |
-| `flow` | `flow-` | 허브 | 유저/시스템 흐름 (cross-stack, 서사형) — 작성 규약 `SCHEMA-CORE.md` §6 |
+| `concept` | `concept-` | 임의 | **실제 적용·시행된** 큰 개념/사실 |
+| `flow` | `flow-` | 허브 | 흐름·프로세스 (cross-stack, 서사형) — 작성 규약 `SCHEMA-CORE.md` §6 |
 | `policy` | `policy-` | 허브 | 비즈니스·운영 정책 |
-| `idea` | `idea-` | 허브 | **미적용** 기획·아이디어 (코드 0) |
-| `issue` | `issue-` | 해당/허브 | 검증 중 발견한 코드 결함·dead·코드↔문서 불일치 |
-| `incident` | `incident-` | 허브 | 실제 터진 장애 회고 |
+| `idea` | `idea-` | 허브 | **아직 미적용** 제안·아이디어 |
+| `issue` | `issue-` | 해당/허브 | 검증 중 발견한 결함·드리프트(원본↔문서 불일치) |
+| `incident` | `incident-` | 허브 | 실제 터진 사고 회고 |
 | {{프로젝트 고유 type}} | {{prefix-}} | {{도메인}} | {{한 줄}} |
 
-> **`concept` vs `idea` = 코드에 적용됐는가?** O → `concept`(코드가 SSOT). X → `idea`(발화·기획 문서가 SSOT). 코드 들어오면 `concept` 격상.
-> **`issue` vs `incident` vs `idea`**: issue=안 터진 코드 문제, incident=터진 장애 회고, idea=미적용 기획. issue가 장애로 이어지면 incident 승격. issue frontmatter: `severity`·`status`·`code_ref`.
+> 비-SW 예시: 마케팅 `campaign`·`asset`·`segment`·`retro`, CS `faq`·`playbook`·`policy`·`escalation`·`incident`.
+> **`concept` vs `idea` = 실제로 적용·시행됐는가?** O → `concept`(원본이 SSOT — 코드·시행된 정책·집행된 캠페인 등). X → `idea`(아직 제안·기획 단계). 실행에 옮겨지면 `concept` 격상.
+> **`issue` vs `incident` vs `idea`**: issue=아직 안 터진 문제(잠재 결함·드리프트), incident=실제 터진 사고 회고, idea=미적용 제안. issue가 사고로 이어지면 incident 승격.
 
 ## 3. 도메인 용어 사전 + 혼동 쌍
 
-코드 enum·i18n 키에서 직접 확인해 채운다. {{언어 정책: 예 — 도메인 용어 영어 우선·번역 보조, 첫 등장 "term (번역)" 병기 후 영어}}.
+원본의 핵심 용어를 직접 확인해 채운다(코드 enum·i18n이든, 용어집·브랜드 가이드·정책 문서·CS 매크로든). {{언어 정책: 예 — 도메인 용어 영어 우선·번역 보조, 첫 등장 "term (번역)" 병기 후 영어}}.
 
 | 용어 (우선) | 번역/별칭 | 의미 (코드 식별자 직결) |
 |---|---|---|

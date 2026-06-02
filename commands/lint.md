@@ -71,6 +71,7 @@ ingest는 **더한다** (새 페이지·새 링크·새 dangling). 그냥 두면
   - `concept`인데 sources에 적용·시행된 원본(코드·시행 정책·집행 캠페인 등) 0건 → `idea`로 강등 제안
   - `idea`인데 sources에 적용·시행 원본 다수 → `concept`로 격상 제안
   - 파일명 prefix와 type 불일치(`idea-XXX.md` + `type: concept`) → 통일 제안
+- **새 type 후보 (emergent type) — type이 자라나는 정상 경로** — declared type에 없는데 **같은 성격 페이지가 3개+ 반복**(공통 frontmatter 필드·파일명 패턴·구조·sources 종류)이면 "이 묶음을 `xxx` type으로 등록할까요?" 제안 + 비슷한 표준 예시를 곁들인다. 보고만(type 등록 = `SCHEMA.md` §2 수정이라 사용자 확정). 위키가 자라며 type이 느는 건 정상이다.
 - **draft → stable 격상 후보** — `status: draft` 중 **모두** 충족 시 격상 후보: ① 본문에 `⚠️ TODO`/`검증 필요`/`검증 미완료`/`확인 필요` 없음 ② `*-todo` 태그 없음 ③ `last_updated` 30일+ 전(정착 기간). 자동 격상 X(의미 변경은 매우 높음). 그 외 draft는 정당한 사유(추론·확인 대기) → 유지.
 - **stable 신뢰성 점검** — `status: stable` 페이지에 ⚠️ TODO·검증 미완료 박스가 있으면 격상 잘못된 케이스 → `draft`로 강등 제안.
 - **Graph 분석 — 허브/Orphan**:

@@ -5,5 +5,5 @@ description: inbox/<user>/에 capture된 항목을 정식 위키로 통합한다
 
 # distill (stub)
 
-이 스킬의 절차는 도구 중립 단일 출처에 있다. **`commands/distill.md`를 읽고 그대로 따른다.**
+이 스킬의 절차는 도구 중립 단일 출처에 있다. **`.engine/commands/distill.md`를 읽고 그대로 따른다.**
 (규칙·절차를 여기 복제하지 마라 — AGENTS.md §2.)

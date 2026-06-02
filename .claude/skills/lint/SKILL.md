@@ -5,5 +5,5 @@ description: 위키를 자동 점검·재조정한다. ingest의 반대추 — �
 
 # lint (stub)
 
-이 스킬의 절차는 도구 중립 단일 출처에 있다. **`commands/lint.md`를 읽고 그대로 따른다.**
+이 스킬의 절차는 도구 중립 단일 출처에 있다. **`.engine/commands/lint.md`를 읽고 그대로 따른다.**
 (규칙·절차를 여기 복제하지 마라 — AGENTS.md §2.)

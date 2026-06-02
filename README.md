@@ -18,7 +18,7 @@
 
 | 레이어 | 파일 | 소유 | 갱신 |
 |---|---|---|---|
-| **엔진** (모든 위키 공통) | `AGENTS.md`(척추) · `SCHEMA-CORE.md` · `commands/` · 도구 stub | 이 repo | `wiki-sync`가 업스트림에서 |
+| **엔진** (모든 위키 공통) | `AGENTS.md`(척추) · `.engine/SCHEMA-CORE.md` · `.engine/commands/` · 도구 stub | 이 repo | `wiki-sync`가 업스트림에서 |
 | **프로젝트** (위키마다 고유) | `SCHEMA.md` · `pages/` · `index.md` · `log.md` · `wiki-setting.yaml` | 각 위키 | `wiki-init` 작성, sync가 절대 안 덮음 |
 
 이 분리가 핵심 — 엔진 개선은 모든 위키에 전파되고, 프로젝트 고유 내용은 보호된다.
@@ -30,7 +30,7 @@
 git clone <이 repo> wiki
 
 # ② 이 wiki/ 폴더에서 에이전트(Claude Code / Cursor / …)를 열고:
-#    /wiki-init   (또는 "commands/wiki-init.md 따라줘")
+#    /wiki-init   (또는 ".engine/commands/wiki-init.md 따라줘")
 #    → git 히스토리 분리 · 원본 경로 질문 · 코드 읽고 도메인/type/용어 제안→확정 · SCHEMA.md 작성
 
 # ③ 이후
@@ -44,23 +44,23 @@ git clone <이 repo> wiki
 
 > `/wiki-init`은 clone한 `wiki/` 폴더에서 에이전트를 열어야 보인다(도구는 현재 폴더의 `.claude/`·`.cursor/`를 읽으므로).
 
-## 4. 연산 (도구 중립 단일 출처 = `commands/`)
+## 4. 연산 (도구 중립 단일 출처 = `.engine/commands/`)
 
 | 작업 | 절차 | 한 줄 |
 |---|---|---|
-| `wiki-init` | `commands/wiki-init.md` | 신규 부트스트랩 (1회) |
-| `ingest` | `commands/ingest.md` | 원본 → 위키 흡수 |
-| `query` | `commands/query.md` | 위키 기반 답변 + file-back |
-| `lint` | `commands/lint.md` | 자동 점검·재조정 (ingest의 반대추) |
-| `distill` | `commands/distill.md` | inbox → 정식 위키 (collab 전용) |
-| `wiki-sync` | `commands/wiki-sync.md` | 엔진 업스트림 갱신 |
+| `wiki-init` | `.engine/commands/wiki-init.md` | 신규 부트스트랩 (1회) |
+| `ingest` | `.engine/commands/ingest.md` | 원본 → 위키 흡수 |
+| `query` | `.engine/commands/query.md` | 위키 기반 답변 + file-back |
+| `lint` | `.engine/commands/lint.md` | 자동 점검·재조정 (ingest의 반대추) |
+| `distill` | `.engine/commands/distill.md` | inbox → 정식 위키 (collab 전용) |
+| `wiki-sync` | `.engine/commands/wiki-sync.md` | 엔진 업스트림 갱신 |
 
-도구별 호출은 얇은 stub이 `commands/`를 가리킨다 — Claude Code `.claude/skills`(자동 트리거)+`.claude/commands`, Cursor `.cursor/commands`, 그 외 도구의 해당 메커니즘. 사람이 *"commands/<op>.md 따라줘"* 라고만 해도 동작.
+도구별 호출은 얇은 stub이 `.engine/commands/`를 가리킨다 — Claude Code `.claude/skills`(자동 트리거)+`.claude/commands`, Cursor `.cursor/commands`, 그 외 도구의 해당 메커니즘. 사람이 *".engine/commands/<op>.md 따라줘"* 라고만 해도 동작.
 
 ## 5. 규칙은 어디에
 
 - `AGENTS.md` — **척추**. §0 단 하나의 원칙(정원사)에서 거의 모든 규칙이 파생. 모든 도구·연산의 단일 진실.
-- `SCHEMA-CORE.md` — 도구 중립 규약(YAML·파일명·디렉토리·검증). 엔진 소유.
+- `.engine/SCHEMA-CORE.md` — 도구 중립 규약(YAML·파일명·디렉토리·검증). 엔진 소유.
 - `SCHEMA.md` — 이 프로젝트의 도메인·type·용어. `wiki-init`이 작성.
 
 거슬리면 `git revert`. 안전망은 git 자체.

@@ -67,9 +67,9 @@ mode: solo          # solo = 정식 위키 직행 / collab = inbox→distill
 사용자 머신/
 ├── <원본들>/                       ← 외부, git 밖, 경로는 사용자마다 (wiki-setting.yaml)
 └── wiki/                           ← git repo + Obsidian vault
-    ├── AGENTS.md (척추) · SCHEMA-CORE.md (엔진) · SCHEMA.md (프로젝트)
+    ├── AGENTS.md (척추) · .engine/SCHEMA-CORE.md (엔진) · SCHEMA.md (프로젝트)
     ├── CLAUDE.md · .cursor/ · .claude/  (도구 stub)
-    ├── commands/                   연산 단일 출처
+    ├── .engine/commands/                   연산 단일 출처
     ├── wiki-setting.yaml           로컬 설정 (gitignored)
     ├── index.md / log.md
     ├── pages/<도메인>/             도메인은 SCHEMA.md가 정의

@@ -1,9 +1,9 @@
 # wiki-init — 신규 위키 부트스트랩 (1회)
 
-`git clone`으로 받은 엔진 골격을 **이 프로젝트 전용 위키**로 만든다. 엔진은 빈 골격일 뿐 — 이 절차가 도메인·type·용어를 채워 위키를 굴러가게 한다. 공통 원칙은 `AGENTS.md` §0, 중립 규약은 `SCHEMA-CORE.md`.
+`git clone`으로 받은 엔진 골격을 **이 프로젝트 전용 위키**로 만든다. 엔진은 빈 골격일 뿐 — 이 절차가 도메인·type·용어를 채워 위키를 굴러가게 한다. 공통 원칙은 `AGENTS.md` §0, 중립 규약은 `.engine/SCHEMA-CORE.md`.
 
 > 트리거: clone 직후 1회. "wiki-init", "/wiki-init", "위키 초기화해줘".
-> 전제: 이 폴더(`.claude/`·`commands/`가 보이는 곳)에서 에이전트를 열어야 한다. **재실행 가능** — 프로젝트가 자라면 다시 돌려 schema를 단단하게.
+> 전제: 이 폴더(`.claude/`·`.engine/commands/`가 보이는 곳)에서 에이전트를 열어야 한다. **재실행 가능** — 프로젝트가 자라면 다시 돌려 schema를 단단하게.
 
 ## 0. 부트스트랩 상태 감지
 
@@ -76,19 +76,19 @@ rm -rf .git && git init
 
 ## 손대지 않는 것
 
-- 엔진 파일(`AGENTS.md` §0·`SCHEMA-CORE.md`·`commands/`·stub)의 **내용**은 고치지 마라 — sync가 덮는다. wiki-init은 `SCHEMA.md`·`wiki-setting.yaml`·`index.md`·`log.md`·`pages/`만 만든다.
+- 엔진 파일(`AGENTS.md` §0·`.engine/SCHEMA-CORE.md`·`.engine/commands/`·stub)의 **내용**은 고치지 마라 — sync가 덮는다. wiki-init은 `SCHEMA.md`·`wiki-setting.yaml`·`index.md`·`log.md`·`pages/`만 만든다.
 
 ---
 
 ## 부록 A: SCHEMA.md 골격
 
-> 4단계에서 이걸 복사해 `{{...}}`를 채우고 안 쓰는 절·type을 지운 뒤 `SCHEMA.md`로 저장한다. 여기 담는 건 §0 원칙이 못 만드는 것 중 **이 프로젝트 고유**(도메인·type·용어)뿐 — 도구 중립 규약(YAML·파일명·디렉토리)은 `SCHEMA-CORE.md`에 있으니 복제하지 마라.
+> 4단계에서 이걸 복사해 `{{...}}`를 채우고 안 쓰는 절·type을 지운 뒤 `SCHEMA.md`로 저장한다. 여기 담는 건 §0 원칙이 못 만드는 것 중 **이 프로젝트 고유**(도메인·type·용어)뿐 — 도구 중립 규약(YAML·파일명·디렉토리)은 `.engine/SCHEMA-CORE.md`에 있으니 복제하지 마라.
 
 ```markdown
 # {{프로젝트}} 위키 규약 (SCHEMA) — 프로젝트 소유
 
 > 이 프로젝트 고유의 도메인·page type·용어. `wiki-sync`는 이 파일을 절대 안 덮는다 — 네 작업물이다.
-> 도구·도메인 중립 규약은 `SCHEMA-CORE.md`.
+> 도구·도메인 중립 규약은 `.engine/SCHEMA-CORE.md`.
 
 ## 1. 도메인 (고정)
 
@@ -119,7 +119,7 @@ type은 **frontmatter·취급·작성 규약이 비슷한 "반복되는 페이�
 | `concept` | `concept-` | **실제 적용·시행된** 큰 개념/사실 |
 | `idea` | `idea-` | **아직 미적용** 제안·아이디어 |
 | `policy` | `policy-` | 정책·규칙 |
-| `flow` | `flow-` | 흐름·프로세스 (서사형) — 작성 규약 `SCHEMA-CORE.md` §6 |
+| `flow` | `flow-` | 흐름·프로세스 (서사형) — 작성 규약 `.engine/SCHEMA-CORE.md` §6 |
 | `issue` | `issue-` | 발견한 결함·드리프트(원본↔문서 불일치) |
 | `incident` | `incident-` | 실제 터진 사고 회고 |
 | `glossary` | `glossary-` | 용어 정의 |

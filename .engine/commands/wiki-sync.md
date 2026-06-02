@@ -21,7 +21,7 @@ git clone --depth 1 <engine-source> <temp>/llm-wiki-upstream
 
 업스트림의 **`.engine-manifest`** 가 덮어도 되는 경로 목록이다. 그 목록의 파일/폴더만 임시 clone에서 현재 위키로 복사한다:
 
-- 복사 대상(예): `AGENTS.md` · `SCHEMA-CORE.md` · `commands/` · `.claude/` · `.cursor/` · `CLAUDE.md` · `ENGINE-VERSION` · `.engine-manifest`.
+- 복사 대상(예): `AGENTS.md` · `.engine/SCHEMA-CORE.md` · `.engine/commands/` · `.claude/` · `.cursor/` · `CLAUDE.md` · `ENGINE-VERSION` · `.engine-manifest`.
 - **절대 안 건드림**: `SCHEMA.md` · `pages/` · `index.md` · `log.md` · `wiki-setting.yaml` · `_attachments/` · `inbox/` · `README.md` · `.gitignore`.
 - manifest에 없지만 업스트림에서 바뀐 엔진-인접 파일(README·.gitignore 등)은 **자동 복사하지 말고** "업스트림에서 변경됨 — 수동 검토" 로 보고만.
 
@@ -29,7 +29,7 @@ git clone --depth 1 <engine-source> <temp>/llm-wiki-upstream
 
 ## 4. 호환성 점검
 
-- `SCHEMA-CORE.md`/`commands/`의 구조가 바뀌어 `SCHEMA.md`가 참조하는 절 번호·용어가 어긋나면 보고(자동 수정 X — 프로젝트 소유). 예: CORE 절 재배치로 `SCHEMA.md`의 "CORE §X" 참조가 깨짐.
+- `.engine/SCHEMA-CORE.md`/`.engine/commands/`의 구조가 바뀌어 `SCHEMA.md`가 참조하는 절 번호·용어가 어긋나면 보고(자동 수정 X — 프로젝트 소유). 예: CORE 절 재배치로 `SCHEMA.md`의 "CORE §X" 참조가 깨짐.
 - 새 type/연산이 추가됐으면 사용자에게 "이번 엔진에 X가 추가됨 — 채택할까요?" 안내.
 
 ## 5. commit + 보고

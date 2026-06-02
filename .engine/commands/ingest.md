@@ -1,6 +1,6 @@
 # ingest — 외부 원본을 위키에 통합
 
-외부 원본 자료(코드·문서·회의록·기획·디자인)를 읽어 위키에 **흡수·교차참조**한다. 공통 원칙은 `AGENTS.md` §0, 중립 규약은 `SCHEMA-CORE.md`, 이 프로젝트의 도메인·type·용어는 `SCHEMA.md`.
+외부 원본 자료(코드·문서·회의록·기획·디자인)를 읽어 위키에 **흡수·교차참조**한다. 공통 원칙은 `AGENTS.md` §0, 중립 규약은 `.engine/SCHEMA-CORE.md`, 이 프로젝트의 도메인·type·용어는 `SCHEMA.md`.
 
 > 트리거: "이거 위키에 넣어줘", "ingest 해줘", "/ingest <대상>".
 > ingest가 **아닌 것**: 위키만 읽어 답하면 `query`, 위키 자체를 정리하면 `lint`. 원본을 읽어 위키를 *키우는* 것만 ingest.
@@ -18,7 +18,7 @@
 - **solo** (기본) → 정식 위키(`pages/`)에 직행.
 - **collab** → `inbox/<me>/`에 **create-only**(새 파일만). 기존 페이지 수정·역링크·index 갱신은 `distill` 몫(AGENTS §3). 이 모드면 아래 5~6단계(기존 페이지 수정)는 intent note로 남긴다.
 
-`SCHEMA.md`가 아직 없으면 부트스트랩 전 → `commands/wiki-init.md` 먼저.
+`SCHEMA.md`가 아직 없으면 부트스트랩 전 → `.engine/commands/wiki-init.md` 먼저.
 
 ## 1. 사전 작업 — 심기 전에 화단을 본다 (필수, 건너뛰지 마라)
 
@@ -50,16 +50,16 @@
 ## 4. sources 검증 — 거울 규율 (단정의 근거)
 
 - `sources`에 적은 파일은 **실제로 열어 읽었어야** 한다.
-- 본문의 **모든 구체 단정**(단계 수·enum 값·동작 순서·UI 텍스트·경로)이 그 sources 안에 있어야 한다(`SCHEMA-CORE.md` §6).
+- 본문의 **모든 구체 단정**(단계 수·enum 값·동작 순서·UI 텍스트·경로)이 그 sources 안에 있어야 한다(`.engine/SCHEMA-CORE.md` §6).
 - 확인 못 한 것은 단정 말고 **⚠️ 플래그 + `status: draft`**. 원본과 어긋나면(모순) 덮지 말고 표면화.
 - **dead code 함정**: import만 있고 실행 경로에 없거나 template 미렌더링이면 "동작한다"고 적지 마라.
 
 ## 5. frontmatter·이름·링크 (collab이면 새 파일에만)
 
-- YAML 안전·파일명·이미지·길이·시각화 규약 → `SCHEMA-CORE.md` §1·§3.
+- YAML 안전·파일명·이미지·길이·시각화 규약 → `.engine/SCHEMA-CORE.md` §1·§3.
 - type·도메인·prefix·용어 병기 → `SCHEMA.md`. **맞는 type이 없으면** `SCHEMA.md` §2 스펙트럼에서 비슷한 예시를 참고해 새 type을 제안한다 — 억지 분류보다 신설이 자연스럽다.
 - **cross-link**: 관련 기존 페이지의 `related`/본문에 `[[새페이지]]` 역링크. dangling은 0으로 만들 필요 없음(미래 작업 신호).
-- 프로세스·서사형 페이지(여러 단계 흐름)는 다이어그램 우선·유저 용어·구현 디테일 절제(`SCHEMA-CORE.md` §6).
+- 프로세스·서사형 페이지(여러 단계 흐름)는 다이어그램 우선·유저 용어·구현 디테일 절제(`.engine/SCHEMA-CORE.md` §6).
 
 ## 6. 흔적
 

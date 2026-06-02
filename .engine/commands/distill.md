@@ -1,6 +1,6 @@
 # distill — inbox capture를 정식 위키로 통합 (collab 전용)
 
-`inbox/<user>/`의 capture 항목을 읽어 **정식 위키**(canonical — 검토를 통과해 팀 모두가 읽는 공식 버전: `pages/`·`index.md`·`log.md`)로 통합한다. **정식 위키를 수정하는 유일한 작업.** 공통 규칙은 `AGENTS.md`(§0 원칙·§3 협업), 중립 규약은 `SCHEMA-CORE.md`(특히 §2 SSOT), 프로젝트 규약은 `SCHEMA.md`.
+`inbox/<user>/`의 capture 항목을 읽어 **정식 위키**(canonical — 검토를 통과해 팀 모두가 읽는 공식 버전: `pages/`·`index.md`·`log.md`)로 통합한다. **정식 위키를 수정하는 유일한 작업.** 공통 규칙은 `AGENTS.md`(§0 원칙·§3 협업), 중립 규약은 `.engine/SCHEMA-CORE.md`(특히 §2 SSOT), 프로젝트 규약은 `SCHEMA.md`.
 
 > 트리거: "distill 돌려줘 / inbox 비워줘 / 위키에 반영해줘" · 주기적 자동 drain(`/loop`·cron) · 스프린트 회고.
 > **`mode: collab`일 때만.** solo는 ingest가 곧 정식 위키 쓰기라 distill 불필요.
@@ -30,13 +30,13 @@
 4. **위험도 판정 (AGENTS §3 게이트)**:
    - **저위험** (단일 도메인 신규, 무충돌 사실 추가, 명백한 dedup 갱신) → 자동 통합 진행.
    - **고위험** (cross-domain 영향, 항목 간/항목-정식 위키 모순, 페이지 분할·합병, intent note 품질 불량, SSOT 미해결) → **자동 통합 중단.** ⚠️ 표시 후 사람 검토(회고/당번)로 보류. **임의로 결정하지 마라.**
-5. **SSOT reconcile (`SCHEMA-CORE.md` §2 / `SCHEMA.md` 도메인별 SSOT)** — 항목 내용이 현재 정식 위키·원본과 어긋나면 SSOT를 따른다. intent note가 raw-dump면 원본(`sources`)을 직접 열어 사실 재추출.
+5. **SSOT reconcile (`.engine/SCHEMA-CORE.md` §2 / `SCHEMA.md` 도메인별 SSOT)** — 항목 내용이 현재 정식 위키·원본과 어긋나면 SSOT를 따른다. intent note가 raw-dump면 원본(`sources`)을 직접 열어 사실 재추출.
 6. **통합 — 분해 후 분산 (AGENTS §0). 핵심: 추가가 아니라 *개선*.**
    - **새 사실은 기존 절·요약에 *녹인다*.** 겹치는 내용을 별도 bolt-on 섹션으로 덧붙이지 마라 — 중복·비대를 부른다. 겹치면 합쳐 더 명료하게(때론 더 짧게), stale한 기존 서술도 함께 갱신. **페이지는 커지는 게 아니라 좋아져야 한다.**
    - **새 페이지** → 적합한 `pages/<domain>/`로 이동 + 본문 다듬기 + **역링크**(관련 기존 페이지의 `related`/본문에 `[[새페이지]]` 추가).
    - **intent note** → 각 사실을 대상 기존 페이지의 *맞는 자리*에 통합. 별도 섹션 남발·회의록 단위 페이지 금지.
    - **dedup** → `index.md` 먼저 확인. 같은 페이지가 있으면 새로 만들지 말고 **갱신**. 사람 간 중복 종합은 하나로 합병.
-   - **sources 검증 (AGENTS §0 / `SCHEMA-CORE.md` §6)** → 박는 모든 단정이 sources 안에 있어야 한다. 불확실하면 ⚠️ TODO + `status: draft`.
+   - **sources 검증 (AGENTS §0 / `.engine/SCHEMA-CORE.md` §6)** → 박는 모든 단정이 sources 안에 있어야 한다. 불확실하면 ⚠️ TODO + `status: draft`.
 7. **provenance 기록** — 영향 페이지 `sources`에 원본 추가, `log.md`에 append:
    `## [<distill일>] distill | <user> capture(<captured일>) → [[페이지들]]`
 8. **index.md 갱신** — 신규/이동 페이지 카탈로그 반영.

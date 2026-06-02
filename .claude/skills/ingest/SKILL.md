@@ -5,5 +5,5 @@ description: 외부 원본 자료(코드·문서·회의록)를 읽어 위키에
 
 # ingest (stub)
 
-이 스킬의 절차는 도구 중립 단일 출처에 있다. **`commands/ingest.md`를 읽고 그대로 따른다.**
+이 스킬의 절차는 도구 중립 단일 출처에 있다. **`.engine/commands/ingest.md`를 읽고 그대로 따른다.**
 (규칙·절차를 여기 복제하지 마라 — AGENTS.md §2.)

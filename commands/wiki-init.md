@@ -52,7 +52,7 @@ rm -rf .git && git init
 **이게 wiki-init의 핵심.** `wiki-setting.yaml` 경로의 원본을 실제로 훑어보고(읽기 전용), 이 프로젝트에 맞는 구조를 *제안*한다. 고정 틀을 강요하지 마라 — **코드 모양을 보고 맞는 틀을 제안**한다.
 
 1. **도메인 제안** — 원본 구조를 보고 최상위 분류를 제안. **원본이 코드가 아니어도 된다** — 문서·자료가 사는 구조를 본다. 예: Vue/React+API면 `front-end`/`back-end`/`service`; 데이터 파이프라인이면 `sdk`/`pipelines`/`ops`; **마케팅이면 `campaign`/`content`/`channel`; CS면 `playbook`/`policy`/`product-knowledge`.** **한 번에 하나씩 묻고 추천 답을 단다.**
-2. **page type 제안** — **부록 A §2**의 권장 기본 세트에서 출발해, 이 프로젝트에 안 맞는 건 빼고 필요한 건 더한다. 특정 type에 작성 규약(예: 서사형은 다이어그램 필수)이 필요하면 `SCHEMA.md` §4에 적는다.
+2. **page type 제안** — **부록 A §2 메뉴**(공통 코어 + 조직별 예시)에서 이 프로젝트에 맞는 걸 고르고, 원본을 보고 **반복될 만한 종류를 적극 추가** 제안한다(고정 6종에 가두지 마라 — 실제론 더 많다). 특정 type에 작성 규약(예: 서사형은 다이어그램 필수)이 필요하면 `SCHEMA.md` §4에 적는다.
 3. **도메인 용어 사전** — 원본에서 핵심 용어를 추출해 제안 — 코드 enum·i18n이든, 용어집·브랜드 가이드·정책 문서·CS 매크로든. (`xxx_status` enum은 SW 예시일 뿐.) 헷갈리는 쌍(단계가 다른 개념)이 있으면 혼동 쌍으로 명시.
 4. **(선택) 플랫폼/UX 특이성** — 모바일 vs PC, 티어 등 본질적으로 다른 모드가 있으면 §4에 규약, 없으면 그 절 삭제.
 
@@ -108,19 +108,29 @@ rm -rf .git && git init
 
 ## 2. page type
 
-아래는 **예시 세트**다 — 조직 언어로 갈아끼워라(새 type 도입은 사용자 승인 후). 핵심은 type 이름이 아니라 §0 원칙(녹여넣기·분해·거울)이다.
+type은 **이 프로젝트가 정의한다 — 고정 목록이 아니라 출발 메뉴.** 골라 쓰고, 이름 바꾸고, **자유롭게 더해라.** (type = frontmatter·취급이 비슷한 "반복되는 페이지 종류". 같은 성격 페이지가 반복되면 type으로 승격하면 된다.) 핵심은 type 이름이 아니라 §0 원칙.
 
-| type | prefix | 도메인 | 한 줄 |
-|---|---|---|---|
-| `concept` | `concept-` | 임의 | **실제 적용·시행된** 큰 개념/사실 |
-| `flow` | `flow-` | 허브 | 흐름·프로세스 (cross-stack, 서사형) — 작성 규약 `SCHEMA-CORE.md` §6 |
-| `policy` | `policy-` | 허브 | 비즈니스·운영 정책 |
-| `idea` | `idea-` | 허브 | **아직 미적용** 제안·아이디어 |
-| `issue` | `issue-` | 해당/허브 | 검증 중 발견한 결함·드리프트(원본↔문서 불일치) |
-| `incident` | `incident-` | 허브 | 실제 터진 사고 회고 |
-| {{프로젝트 고유 type}} | {{prefix-}} | {{도메인}} | {{한 줄}} |
+**공통 코어** (조직 무관, 대개 유용):
 
-> 비-SW 예시: 마케팅 `campaign`·`asset`·`segment`·`retro`, CS `faq`·`playbook`·`policy`·`escalation`·`incident`.
+| type | prefix | 한 줄 |
+|---|---|---|
+| `concept` | `concept-` | **실제 적용·시행된** 큰 개념/사실 |
+| `flow` | `flow-` | 흐름·프로세스 (서사형) — 작성 규약 `SCHEMA-CORE.md` §6 |
+| `policy` | `policy-` | 정책·규칙 |
+| `idea` | `idea-` | **아직 미적용** 제안·아이디어 |
+| `issue` | `issue-` | 발견한 결함·드리프트(원본↔문서 불일치) |
+| `incident` | `incident-` | 실제 터진 사고 회고 |
+| `glossary` | `glossary-` | 용어 정의 모음 |
+| `reference` | `ref-` | 외부 자료·링크 정리 |
+| `decision` | `adr-` | 내린/안 내린 결정 기록(ADR) |
+
+**조직별 예시** (필요한 것만 가져다 쓰고, 더 만들어라):
+- **SW 제품**: `screen`(라우트 화면)·`component`(재사용 UI)·`api`(엔드포인트)·`schema`(DB 테이블)·`runbook`(운영 절차)
+- **마케팅**: `campaign`·`asset`(크리에이티브)·`segment`(타겟)·`channel`(매체)·`retro`(회고)
+- **CS**: `faq`·`playbook`(대응 매뉴얼)·`escalation`(에스컬레이션 경로)·`sop`(표준 운영 절차)
+- **{{이 프로젝트 고유 type}}**: {{prefix-}} — {{한 줄}}
+
+> 새 type은 init 때 마음껏 정한다. **운영 중(ingest)**엔, 같은 성격 페이지가 반복되면 "이거 `xxx` type으로 둘까요?" 사용자에게 제안 — 멋대로 늘리지도, 억지로 기존 type에 끼우지도 마라.
 > **`concept` vs `idea` = 실제로 적용·시행됐는가?** O → `concept`(원본이 SSOT — 코드·시행된 정책·집행된 캠페인 등). X → `idea`(아직 제안·기획 단계). 실행에 옮겨지면 `concept` 격상.
 > **`issue` vs `incident` vs `idea`**: issue=아직 안 터진 문제(잠재 결함·드리프트), incident=실제 터진 사고 회고, idea=미적용 제안. issue가 사고로 이어지면 incident 승격.
 

@@ -1,0 +1,13 @@
+# wiki-sync가 덮어도 되는 엔진 소유 경로 (이 목록의 것만 sync가 복사)
+# 여기 없는 것은 프로젝트 소유 → sync가 절대 안 건드림:
+#   SCHEMA.md  pages/  index.md  log.md  wiki-setting.yaml  _attachments/  inbox/  README.md  .gitignore
+AGENTS.md
+SCHEMA-CORE.md
+SCHEMA.template.md
+ENGINE-VERSION
+.engine-manifest
+CLAUDE.md
+commands/
+type-kit/
+.claude/
+.cursor/

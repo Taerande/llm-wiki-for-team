@@ -1,3 +1,13 @@
 {
-  "readableLineLength": false
+  "readableLineLength": false,
+  "userIgnoreFilters": [
+    "commands/",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "SCHEMA-CORE.md",
+    "SCHEMA.md",
+    "README.md",
+    "ENGINE-VERSION",
+    "wiki-setting.example.yaml"
+  ]
 }

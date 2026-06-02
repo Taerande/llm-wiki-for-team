@@ -3,7 +3,6 @@
 #   SCHEMA.md  pages/  index.md  log.md  wiki-setting.yaml  _attachments/  inbox/  README.md  .gitignore
 AGENTS.md
 SCHEMA-CORE.md
-SCHEMA.template.md
 ENGINE-VERSION
 .engine-manifest
 CLAUDE.md

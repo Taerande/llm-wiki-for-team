@@ -21,7 +21,7 @@ git clone --depth 1 <engine-source> <temp>/llm-wiki-upstream
 
 업스트림의 **`.engine-manifest`** 가 덮어도 되는 경로 목록이다. 그 목록의 파일/폴더만 임시 clone에서 현재 위키로 복사한다:
 
-- 복사 대상(예): `AGENTS.md` · `SCHEMA-CORE.md` · `SCHEMA.template.md` · `commands/` · `.claude/` · `.cursor/` · `CLAUDE.md` · `ENGINE-VERSION` · `.engine-manifest`.
+- 복사 대상(예): `AGENTS.md` · `SCHEMA-CORE.md` · `commands/` · `.claude/` · `.cursor/` · `CLAUDE.md` · `ENGINE-VERSION` · `.engine-manifest`.
 - **절대 안 건드림**: `SCHEMA.md` · `pages/` · `index.md` · `log.md` · `wiki-setting.yaml` · `_attachments/` · `inbox/` · `README.md` · `.gitignore`.
 - manifest에 없지만 업스트림에서 바뀐 엔진-인접 파일(README·.gitignore 등)은 **자동 복사하지 말고** "업스트림에서 변경됨 — 수동 검토" 로 보고만.
 

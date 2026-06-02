@@ -58,7 +58,7 @@
 - YAML 안전·파일명·이미지·길이·시각화 규약 → `SCHEMA-CORE.md` §1·§3.
 - type·도메인·prefix·용어 병기 → `SCHEMA.md`.
 - **cross-link**: 관련 기존 페이지의 `related`/본문에 `[[새페이지]]` 역링크. dangling은 0으로 만들 필요 없음(미래 작업 신호).
-- flow류 페이지면 `type-kit/writing-guides/flow.md` 먼저(채택했을 때만).
+- 프로세스·서사형 페이지(여러 단계 흐름)는 다이어그램 우선·유저 용어·구현 디테일 절제(`SCHEMA-CORE.md` §6).
 
 ## 6. 흔적
 

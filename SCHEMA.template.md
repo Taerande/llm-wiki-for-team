@@ -27,7 +27,7 @@
 | type | prefix | 도메인 | 한 줄 |
 |---|---|---|---|
 | `concept` | `concept-` | 임의 | **코드에 적용된** 큰 개념 |
-| `flow` | `flow-` | 허브 | 유저/시스템 흐름 (cross-stack) — 채택 시 `type-kit/writing-guides/flow.md` |
+| `flow` | `flow-` | 허브 | 유저/시스템 흐름 (cross-stack, 서사형) — 작성 규약은 `SCHEMA-CORE.md` §6 |
 | `policy` | `policy-` | 허브 | 비즈니스·운영 정책 |
 | `idea` | `idea-` | 허브 | **미적용** 기획·아이디어 (코드 0) |
 | `issue` | `issue-` | 해당/허브 | 검증 중 발견한 코드 결함·dead·코드↔문서 불일치 |

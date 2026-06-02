@@ -52,7 +52,7 @@ rm -rf .git && git init
 **이게 wiki-init의 핵심.** `wiki-setting.yaml` 경로의 원본을 실제로 훑어보고(읽기 전용), 이 프로젝트에 맞는 구조를 *제안*한다. 고정 틀을 강요하지 마라 — **코드 모양을 보고 맞는 틀을 제안**한다.
 
 1. **도메인 제안** — 원본 구조를 보고 최상위 분류를 제안. 예: Vue/React + API 서버가 보이면 `front-end`/`back-end`/`service`(cross-domain 허브). 라이브러리·데이터 파이프라인·인프라 등 다른 모양이면 그에 맞게(`sdk`/`pipelines`/`ops` 등). **한 번에 하나씩 묻고 추천 답을 단다.**
-2. **page type 제안** — `SCHEMA.template.md` §2의 권장 기본 세트에서 출발해, 이 프로젝트에 안 맞는 건 빼고 필요한 건 더한다. flow류(cross-stack 서사) type을 채택하면 그 사실을 기록(→ 5단계에서 작성 가이드 안내).
+2. **page type 제안** — `SCHEMA.template.md` §2의 권장 기본 세트에서 출발해, 이 프로젝트에 안 맞는 건 빼고 필요한 건 더한다. 특정 type에 작성 규약(예: 서사형은 다이어그램 필수)이 필요하면 `SCHEMA.md` §4에 적는다.
 3. **도메인 용어 사전** — 코드의 enum·i18n 키·상수에서 핵심 용어를 추출해 제안("코드에서 `xxx_status` enum을 봤는데 이렇게 정리할까요?"). 헷갈리는 쌍(단계가 다른 개념)이 있으면 혼동 쌍으로 명시.
 4. **(선택) 플랫폼/UX 특이성** — 모바일 vs PC, 티어 등 본질적으로 다른 모드가 있으면 §4에 규약, 없으면 그 절 삭제.
 
@@ -72,9 +72,8 @@ rm -rf .git && git init
 
 사용자에게:
 - "초기화 완료 — 이제 `ingest`로 원본을 넣으면 됩니다." 첫 ingest 대상을 제안(가장 핵심적인 코드/문서).
-- flow류 type을 채택했으면: "유저 흐름 페이지는 `type-kit/writing-guides/flow.md`를 따릅니다."
 - 엔진 업데이트는 나중에 `wiki-sync`.
 
 ## 손대지 않는 것
 
-- 엔진 파일(`AGENTS.md` §0·`SCHEMA-CORE.md`·`commands/`·`type-kit/`·stub)의 **내용**은 고치지 마라 — sync가 덮는다. wiki-init은 `SCHEMA.md`·`wiki-setting.yaml`·`index.md`·`log.md`·`pages/`만 만든다.
+- 엔진 파일(`AGENTS.md` §0·`SCHEMA-CORE.md`·`commands/`·stub)의 **내용**은 고치지 마라 — sync가 덮는다. wiki-init은 `SCHEMA.md`·`wiki-setting.yaml`·`index.md`·`log.md`·`pages/`만 만든다.

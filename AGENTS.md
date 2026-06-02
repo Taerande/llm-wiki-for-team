@@ -65,7 +65,7 @@
 - **ingest/distill로 5장+ 만들어지면 끝에 자동 lint** (사용자 요청 없이).
 - **lint는 작업 단위 git commit = 안전망.** 거슬리면 `git revert`.
 - **dangling 링크는 0으로 만들 필요 없음** — 의도된 미래 작업 신호. 단 lint가 모든 dangling을 promote/de-link/keep 중 하나로 *처분*은 한다("방치 0").
-- **flow류(cross-stack 서사) 페이지가 있으면 `type-kit/writing-guides/flow.md`를 먼저 읽어라** — 단, 그 type을 이 프로젝트가 채택했을 때만(`SCHEMA.md` 확인).
+- **프로세스·서사형 페이지(여러 단계 흐름)는 비개발자도 읽게 쓴다** — 다이어그램 우선·유저 용어·구현 디테일 절제(`SCHEMA-CORE.md` §6).
 
 ---
 
@@ -97,5 +97,5 @@ pages/ index.md log.md   ← 정식 위키. distill만 수정.
 
 - 이 파일은 **척추(§0) + 위임(§2~3)** 만. 도구 중립 규약은 `SCHEMA-CORE.md`, 프로젝트 규약은 `SCHEMA.md`, 절차는 `commands/*.md`. **같은 내용 중복 작성 금지** — 규칙은 §0에서 파생하거나 두 SCHEMA를 *참조*한다, 복사하지 않는다.
 - 도구 stub(`CLAUDE.md`·`.cursor/…`·`.claude/…`)에 규칙·절차 복제 금지 — 전부 이 파일과 `commands/`를 가리킨다.
-- **엔진(이 파일·`SCHEMA-CORE.md`·`commands/`·`type-kit/`)은 `wiki-sync`로 업스트림에서 갱신된다.** 프로젝트 소유(`SCHEMA.md`·`pages/`·`wiki-setting.yaml`)는 절대 안 덮인다.
+- **엔진(이 파일·`SCHEMA-CORE.md`·`commands/`)은 `wiki-sync`로 업스트림에서 갱신된다.** 프로젝트 소유(`SCHEMA.md`·`pages/`·`wiki-setting.yaml`)는 절대 안 덮인다.
 - 새 type·워크플로우 변경은 사용자 승인 후. **schema도 정원손질 대상** — 주기적으로 §0에서 파생되는 규칙이 SCHEMA에 중복으로 쌓였는지 lint.

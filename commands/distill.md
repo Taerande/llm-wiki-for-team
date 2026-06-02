@@ -1,6 +1,6 @@
 # distill — inbox capture를 정식 위키로 통합 (collab 전용)
 
-`inbox/<user>/`의 capture 항목을 읽어 **정식 위키**(canonical — 검토를 통과해 팀 모두가 읽는 공식 버전: `pages/`·`index.md`·`log.md`)로 통합한다. **정식 위키를 수정하는 유일한 작업.** 공통 규칙은 `AGENTS.md`(§0 원칙·§3 협업), 중립 규약은 `SCHEMA-CORE.md`(특히 §2 SSOT), 프로젝트 규약은 `SCHEMA.md`. flow 작성은 `type-kit/writing-guides/flow.md`.
+`inbox/<user>/`의 capture 항목을 읽어 **정식 위키**(canonical — 검토를 통과해 팀 모두가 읽는 공식 버전: `pages/`·`index.md`·`log.md`)로 통합한다. **정식 위키를 수정하는 유일한 작업.** 공통 규칙은 `AGENTS.md`(§0 원칙·§3 협업), 중립 규약은 `SCHEMA-CORE.md`(특히 §2 SSOT), 프로젝트 규약은 `SCHEMA.md`.
 
 > 트리거: "distill 돌려줘 / inbox 비워줘 / 위키에 반영해줘" · 주기적 자동 drain(`/loop`·cron) · 스프린트 회고.
 > **`mode: collab`일 때만.** solo는 ingest가 곧 정식 위키 쓰기라 distill 불필요.

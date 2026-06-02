@@ -8,6 +8,5 @@ ENGINE-VERSION
 .engine-manifest
 CLAUDE.md
 commands/
-type-kit/
 .claude/
 .cursor/

@@ -102,7 +102,7 @@ ingest는 **더한다** (새 페이지·새 링크·새 dangling). 그냥 두면
 
 ### 3. 자동 실행 (낮음/중간/높음만, 매우 높음은 보고만)
 
-작업 단위별 git commit. **각 commit 후 dangling 검증, 실패 시 `git reset --hard HEAD~1` 자동 rollback**:
+작업 단위별 git commit. **각 commit 후 회귀 검증** — 이 편집(rename·merge 등)이 *기존에 resolve되던 링크를 새로 깨뜨렸나*. 깨졌으면 `git reset --hard HEAD~1` 자동 rollback. (의도된 dangling = promote/keep은 깨진 게 아니므로 그대로 둔다 — "dangling 0"이 목표가 아니다.):
 
 ```
 commit 1: lint(yaml) YAML 안전 교정 — N장
@@ -134,7 +134,7 @@ commit 4: lint(merge|split) 합병/분할 — 옛→새
 - 이름 변경: 옛→새 (영향 J장) / 합병·분할: ...
 - 매우 높음 항목 (사람 검토 필요): L건
 커밋: abc1234, def5678, ...
-dangling: 처리 전 N → 처리 후 0
+dangling 처분: promote P / de-link D / keep K (잔여 = P+K, 0 아님이 정상) · 회귀(링크 깸) 0
 ```
 
 ### 6. 최종 보고 (사용자에게)
@@ -166,6 +166,6 @@ git log로 검토. 거슬리면 git revert <commit>.
 > 사용자: "위키 점검해줘"
 > 1. 전수 스캔(코드블록 전처리 후 dangling 집계 포함)
 > 2. yaml 교정 5장, 폴더화 8장(한 군집), 이름 변경 1건, staleness 3건, 매우 높음 2건 감지
-> 3. 자동 commit 3개 생성, 각 commit 후 dangling 0 확인(실패 시 자동 rollback)
+> 3. 자동 commit 3개 생성, 각 commit 후 회귀 없음 확인(기존 링크 안 깨짐, 실패 시 자동 rollback)
 > 4. log.md append
-> 5. 최종 보고 — "커밋 3개, 영향 14장, dangling 처리 전 24→후 0. staleness 3건·매우 높음 2건은 git log 참고."
+> 5. 최종 보고 — "커밋 3개, 영향 14장, dangling 24건 처분(promote 5/de-link 7/keep 12), 회귀 0. staleness 3건·매우 높음 2건은 git log 참고."

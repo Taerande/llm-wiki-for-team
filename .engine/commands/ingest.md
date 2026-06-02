@@ -16,7 +16,7 @@
 
 `wiki-setting.yaml`의 `mode`:
 - **solo** (기본) → 정식 위키(`pages/`)에 직행.
-- **collab** → `inbox/<me>/`에 **create-only**(새 파일만). 기존 페이지 수정·역링크·index 갱신은 `distill` 몫(AGENTS §3). 이 모드면 아래 5~6단계(기존 페이지 수정)는 intent note로 남긴다.
+- **collab** → `inbox/<me>/`에 **create-only**(새 파일만). 기존 페이지 수정·역링크·index 갱신은 `distill` 몫(AGENTS §3). 기존 페이지에 박을 사실은 **intent note**(`_intent.md`, 읽을 수 있는 산문)로 남긴다. 새 페이지·intent note 모두 **distill 입력 형식**을 따른다 — provenance frontmatter `contributor`·`captured`·`sources` (distill `## 입력` 절). 그래야 distill이 먹는다.
 
 `SCHEMA.md`가 아직 없으면 부트스트랩 전 → `.engine/commands/wiki-init.md` 먼저.
 
@@ -61,10 +61,11 @@
 - **cross-link**: 관련 기존 페이지의 `related`/본문에 `[[새페이지]]` 역링크. dangling은 0으로 만들 필요 없음(미래 작업 신호).
 - 프로세스·서사형 페이지(여러 단계 흐름)는 다이어그램 우선·유저 용어·구현 디테일 절제(`.engine/SCHEMA-CORE.md` §6).
 
-## 6. 흔적
+## 6. 흔적 (solo만 — collab은 distill이 한다)
 
 - `index.md` 카탈로그 등록(신규/이동).
 - `log.md` append: `## [날짜] ingest | <원본 위치> → [[영향 페이지들]]`.
+- **collab이면 이 단계 건너뜀** — index/log 갱신은 distill 몫. ingest는 inbox에 흔적(intent note)만.
 
 ## 7. 끝나면 — self-check + 자동 lint
 

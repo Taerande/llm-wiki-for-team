@@ -108,7 +108,7 @@ rm -rf .git && git init
 
 ## 2. page type
 
-type은 **frontmatter·취급·작성 규약이 비슷한 "반복되는 페이지 종류"**다 — 고정 enum이 아니라 **위키가 자라며 늘어나는 레지스트리.** 실제 지식베이스엔 수십 종이 생긴다. 아래는 *씨앗*일 뿐 전부가 아니다 — 원본·축적을 보며 자유롭게 더한다. 핵심은 type 이름이 아니라 §0 원칙.
+type은 **frontmatter·취급·작성 규약이 비슷한 "반복되는 페이지 종류"**다 — 고정 enum이 아니라 프로젝트가 늘려가는 레지스트리. 아래는 *씨앗*일 뿐 — 실제론 수십 종이 생기니, 반복되는 종류면 더한다. 핵심은 type 이름이 아니라 §0 원칙.
 
 **type 새로 만드는 법** (반복이 보이면 주저 말고): `prefix-` + 한 줄 정의 + (필요시) 전용 frontmatter 필드 + (필요시 §4 작성 규약). 판단 — "이 종류 페이지가 또 나오겠는가?" 예 → type, 1회성 → 그냥 페이지.
 
@@ -132,7 +132,7 @@ type은 **frontmatter·취급·작성 규약이 비슷한 "반복되는 페이�
 - CS: `faq`·`playbook`·`escalation`·`sop`·`known-issue`·`macro`·`sla`
 - 공통: `persona`·`role`·`checklist`·`risk`·`metric`·`requirement`·`use-case`·`principle`·`standard` …
 
-> type은 위키가 자라며 **자유롭게 늘어난다.** **맞는 type이 없으면** 위 스펙트럼에서 비슷한 걸 참고해 새로 만들면 된다 — `lint`도 "같은 종류 N개 반복"을 보면 새 type을 거들어 제안한다. (위 "또 나오겠는가?" 기준만 지키면 1회성 노이즈는 자연히 걸러진다.)
+> **맞는 type이 없으면** 위 스펙트럼에서 비슷한 걸 참고해 새로 만든다 — `lint`도 "같은 종류 N개 반복"을 보면 새 type을 제안한다. ("또 나오겠는가?" 기준이면 type, 1회성이면 그냥 페이지.)
 > **`concept` vs `idea` = 실제로 적용·시행됐는가?** O → `concept`(원본이 SSOT — 코드·시행 정책·집행 캠페인). X → `idea`(아직 제안·기획). 실행되면 `concept` 격상.
 > **`issue` vs `incident` vs `idea`**: issue=안 터진 문제(잠재 결함·드리프트), incident=터진 사고 회고, idea=미적용 제안. issue가 사고로 이어지면 incident 승격.
 

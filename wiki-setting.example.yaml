@@ -1,0 +1,32 @@
+# 내 머신 로컬 설정 템플릿
+# 이 파일을 복사해서 wiki-setting.yaml 로 저장한 뒤 자기 환경에 맞게 채워라.
+# wiki-setting.yaml 은 git에 올라가지 않는다 (.gitignore 포함).
+#
+# 에이전트는 작업 시작 시 wiki-setting.yaml 을 읽어
+#   (1) 내 핸들 me, (2) 운영 모드 mode, (3) 원본 경로를 알아낸다.
+# 위키 페이지 본문엔 실제 경로 대신 <prefix> 추상 표기를 쓴다.
+#
+# ▶ 보통 wiki-init이 인터뷰하며 채워준다. 수동으로 채워도 된다.
+
+me: <내 핸들>       # 협업 모드 inbox 폴더명 = inbox/<핸들>/. distill provenance에도 쓰임
+mode: solo          # solo = 정식 위키 직행(혼자) / collab = inbox→distill
+
+# ── 원본 경로 ─────────────────────────────────────────
+# prefix 이름은 SCHEMA.md 의 도메인을 따른다 — 코드든 문서든 캠페인이든.
+# 아직 없는 원본은 비워두기. 조직별 예시:
+#   [SW]     fe: ../my-frontend       be: ../my-api        service: ../docs
+#   [마케팅] campaign: ../campaigns    content: ../content   brand: ../brand-guide
+#   [CS]     playbook: ../playbooks    policy: ../policies   product-knowledge: ../kb
+#
+# ↓ 이 프로젝트의 `prefix: 경로` 를 여기에 (wiki-init이 제안·검증):
+
+
+# ── 모드 ──────────────────────────────────────────────
+#  solo  (기본)  : 혼자 쓰는 경우. ingest가 정식 위키에 바로 반영. inbox 안 씀.
+#  collab        : 여럿이 쓰는 경우. ingest/query가 inbox/<me>/에만 쓰고(폴더 자동 생성),
+#                  distill이 정식 위키로 통합. (AGENTS.md §3)
+#
+# ── 경로 예시 ─────────────────────────────────────────
+#  Windows, 형제 폴더 :  fe: ../my-frontend
+#  Mac, 다른 이름     :  fe: ~/Projects/frontend
+#  절대 경로          :  fe: /Users/jane/code/frontend

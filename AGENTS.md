@@ -5,7 +5,7 @@
 이 파일은 모든 에이전트(Claude Code / Cursor / Codex / Antigravity …) 공용 **척추**. 작업 전 먼저 읽는다. 도구 중립 규약은 `.engine/SCHEMA-CORE.md`, **이 프로젝트의** 도메인·type·용어는 `SCHEMA.md`, 절차는 `.engine/commands/*.md`.
 
 > **도구별 진입(`CLAUDE.md`·`.cursor/` 등)은 이 파일과 `.engine/commands/`를 가리키는 얇은 stub이다.**
-> **언어**: 본문 언어는 프로젝트가 정한다(`SCHEMA.md`). 코드 식별자·경로·HTTP 메서드는 영어.
+> **언어**: **대화·응답·질문·보고는 사용자가 쓰는 언어로** 한다(사용자가 한국어로 쓰면 한국어로). **위키 본문 언어**는 프로젝트가 정한다(`SCHEMA.md`) — 아직 없으면(즉 `wiki-init` 중이면) 사용자 언어를 따른다. 코드 식별자·경로·HTTP 메서드는 영어.
 
 ---
 
@@ -53,6 +53,7 @@
 | **ingest** | `.engine/commands/ingest.md` | "위키에 넣어줘", "/ingest" |
 | **query** | `.engine/commands/query.md` | 위키 기반 질문 (광범위하면 먼저 좁힘) |
 | **lint** | `.engine/commands/lint.md` | "점검해줘", "/lint" |
+| **evaluate** | `.engine/commands/evaluate.md` | "위키 평가해줘", "점수 내줘", "/evaluate" — `.engine/EVAL-GUIDE.md` 기준 자가 채점 (읽기·채점만, 편집 X) |
 | **distill** | `.engine/commands/distill.md` | "inbox 비워줘" (collab 전용) |
 | **wiki-init** | `.engine/commands/wiki-init.md` | 신규 위키 부트스트랩 (1회) — 도메인·type·용어 작성 |
 | **wiki-sync** | `.engine/commands/wiki-sync.md` | 엔진 업스트림 갱신 (CORE·연산만 덮고 SCHEMA·pages 보존) |
@@ -71,12 +72,12 @@
 
 > `mode: collab`일 때만 (`.engine/SCHEMA-CORE.md` §원본&설정). `solo`(기본)는 N=1 특수형 — ingest가 곧 정식 위키 쓰기.
 
-**불변식**: 정식 위키(`pages/`·`index.md`·`log.md`)를 쓰는 작업은 **distill 하나뿐, 한 번에 하나씩(직렬).** 기여자는 자기 `inbox/<me>/`에 *새 파일만* 더한다 → git merge 없음, 충돌 마커 없음.
+**불변식**: 정식 위키(`pages/`·`index.md`)를 쓰는 작업은 **distill 하나뿐, 한 번에 하나씩(직렬).** 기여자는 자기 `inbox/<me>/`에 *새 파일만* 더한다 → git merge 없음, 충돌 마커 없음.
 
 ```
 inbox/<user>/   ← capture (사람별, create-only). ingest/query 결과가 여기로.
    ↓ distill (직렬 단일 writer = 편집 게이트)
-pages/ index.md log.md   ← 정식 위키. distill만 수정.
+pages/ index.md   ← 정식 위키. distill만 수정.
 ```
 
 | 동작 | scope |

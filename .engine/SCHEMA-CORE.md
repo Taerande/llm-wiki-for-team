@@ -28,6 +28,8 @@ related:
 
 **type별 선택 필드**(본문에 못 녹일 때만): 어떤 type이 어떤 필드를 갖는지는 `SCHEMA.md`가 정의한다. 역방향 링크 목록(`uses_components` 등)은 적지 마라 — `related`로 충분.
 
+**type이 없으면 — 누락·억지분류 금지, 키운다 (init 이후 type 추가의 단일 경로):** 쓰기 연산(`ingest`·`query` file-back·`distill`) 중 **어느 type에도 안 맞는 사실/페이지**가 나오면, 그건 버릴 신호가 아니라 **type을 키울 신호**다. 판단: **"이 종류가 또 나오겠는가?"** → 예면 `SCHEMA.md §2`에 한 줄 등록(`prefix-` + 한 줄 정의, 필요시 전용 필드·§4 작성규약·§5 예시), 1회성이면 그냥 페이지. 근처 type에 욱여넣거나(mis-classify) 사실을 흘리지(누락) 마라. **등록은 사용자 확정 사항**(type 레지스트리 = 프로젝트 소유, sync도 안 덮음). 놓친 건 `lint`가 emergent-type로 사후 탐지하지만 — *애초에 안 쓰인 사실은 lint도 못 줍는다*. 그래서 **쓰기 시점에 키우는 게 1차 방어**다.
+
 > **출처 메타 태그 금지.** `inferred-from-X`/`verified-from-Y` 류 적지 마라 — **도메인이 곧 출처다**(BE 페이지는 정의상 BE 기반). stub은 `status: draft` + 본문 첫 줄 `> ⚠️ ...`로 표시. 사람이 답할 항목을 추적하는 태그(예: `*-todo`)만 유지.
 
 ## 2. SSOT — 원본이 진실, 위키는 거울
@@ -43,6 +45,7 @@ related:
 - **이미지**: `_attachments/`에 두고 `![[image.png]]`. 파일명은 페이지 파일명과 1:1(`screen-로그인.png`), 변형은 접미사(`-mobile`). 맥락 없는 짧은 이름(`home.png`) 금지.
 - **본문 길이**: 한 페이지 300줄 이내. 원본 통째 복사 금지 — 핵심 라인 + 경로(`<prefix>/...`).
 - **시각화**: 마크다운 표로 안 보이면 Obsidian 테마 변수(`var(--text-muted)` 등)를 쓴 raw HTML 허용. 단 같은 내용의 마크다운 미러를 `<details>`로 동반(grep·diff용).
+- **디자인·시각 자료 (색·토큰·스와치)**: 색상값·디자인 토큰을 본문에 맨몸 `#RRGGBB`로 쓰지 마라 — Obsidian이 `#…`를 **태그로 링크 처리**한다. 위 *시각화* 규약의 한 갈래로, md 안 **inline HTML**로 표현한다. **값만** 보이면 될 땐 코드 스팬(`` `#FF5733` ``)으로도 태그화는 막힌다. **색을 실제로 보여줘야** 할 땐(팔레트·스와치·토큰 표) 스와치를 HTML로 그린다 — 예: `<span style="display:inline-block;width:0.9em;height:0.9em;background:#FF5733;border:1px solid var(--background-modifier-border);vertical-align:middle"></span>` + `` `#FF5733` `` 라벨. 토큰명↔값 매핑은 `<table>`. HTML 블록이 커지면 같은 내용의 마크다운 미러를 `<details>`로 동반(grep·diff용). gradient·shadow·spacing 등 다른 시각 스펙도 같은 원칙: 보여줘야 하면 HTML, 값만이면 코드 스팬.
 
 ## 4. 원본 & 로컬 설정 (`wiki-setting.yaml`)
 
@@ -71,7 +74,7 @@ mode: solo          # solo = 정식 위키 직행 / collab = inbox→distill
     ├── CLAUDE.md · .cursor/ · .claude/  (도구 stub)
     ├── .engine/commands/                   연산 단일 출처
     ├── wiki-setting.yaml           로컬 설정 (gitignored)
-    ├── index.md / log.md
+    ├── index.md
     ├── pages/<도메인>/             도메인은 SCHEMA.md가 정의
     ├── inbox/<user>/               collab capture (create-only)
     └── _attachments/               이미지

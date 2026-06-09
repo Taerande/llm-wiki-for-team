@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<!--
+  위키 평가 리포트 템플릿 (단독 실행 · 외부 의존성 없음 · 브라우저에서 그대로 열림).
+  evaluate 연산이 이 파일을 복제해 {{...}} 자리와 예시 행을 실제 데이터로 채운 뒤
+  eval/<YYYY-MM-DD>-eval.html 로 저장한다. (절차: .engine/commands/evaluate.md §8 / 기준: .engine/EVAL-GUIDE.md)
+
+  ── 설계 원칙 (사람이 정보를 받아들이는 순서) ──
+   결론(점수+한 줄) → 5지표 한눈에(카드) → 지표별 상세 → 근거 표(질문/정확성) → 할 일 → 총평.
+   5가지는 "질문"이 아니라 "지표(metric)"다 — 단순 이름 + 한 줄 설명을 항상 같이 보여준다:
+     1 답변력   2 정확성   3 연결성   4 유지 편의성   5 가독성   (이름은 고정, EVAL-GUIDE §4)
+
+  ── 채우는 법 ──
+   • {{토큰}} 을 실제 값으로 바꾼다. 점수는 0.0~10.0 (소수 첫째 자리).
+   • 점수에 맞춰 (a) 글자/막대 색 class (b) band 이름 (c) 막대 width=점수×10% 를 바꾼다:
+       9.0~10 모범 lvl-exemplary · 7.5~8.9 강함 lvl-strong · 6.0~7.4 적정 lvl-adequate
+       4.0~5.9 부분적 lvl-partial · 2.0~3.9 명목상 lvl-nominal · 0~1.9 부재 lvl-absent
+   • 결과 pill: hit(바로 답함) / partial(N장 모아서) / miss(위키에 없음).  대조 pill: match(일치) / drift(어긋남) / unv(확인불가).
+   • 사람이 읽는 문서다 — 내부 용어(HIT/drift/gating/orphan/probe…)를 본문에 그대로 쓰지 말고 평이한 말로(EVAL-GUIDE §4 변환표). 영어 쓰면 쉬운 영어로. 특수문자(동그라미 숫자 등) 쓰지 마라.
+   • 질문 표: 질문은 **딱 20개**, 5개 입장(서비스 이용자·기획자·운영·FE·BE)에 대략 4개씩. **입장별로 묶어** 보여준다 — 입장마다 <tbody> 하나, 첫 행은 그룹 헤더(.grp `입장 · N문항`), 그 아래 질문 행들(질문 문장 .q + 유형 .cat / 결과 / 펼친 쪽수 / 답 / 출처). "Q1 단일사실" 같은 라벨로 줄이지 마라.
+   • <tr> 행은 실제 개수만큼 늘리고 줄인다. 색은 #RRGGBB 직접 써도 된다(1회성 리포트).
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>위키 평가 — {{WIKI_NAME}} ({{DATE}})</title>
+<style>
+  :root{
+    --bg:#ffffff; --fg:#1a1d23; --muted:#6b7280; --line:#e5e7eb; --card:#f9fafb; --accent:#4f46e5;
+    --exemplary:#16a34a; --strong:#65a30d; --adequate:#d97706; --partial:#ea580c; --nominal:#dc2626;
+    --shadow:0 1px 2px rgba(0,0,0,.04),0 2px 8px rgba(0,0,0,.04);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{ --bg:#0f1115; --fg:#e6e8ec; --muted:#9aa1ad; --line:#262b36; --card:#161a22; --shadow:0 1px 2px rgba(0,0,0,.3); }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font-size:15px;line-height:1.65;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",sans-serif}
+  .wrap{max-width:1140px;margin:0 auto;padding:32px 24px 100px}
+
+  /* 헤더 / 한눈에 */
+  header{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;justify-content:space-between;
+    border-bottom:2px solid var(--line);padding-bottom:22px}
+  .htitle h1{font-size:22px;margin:0 0 6px}
+  .htitle .sub{color:var(--muted);font-size:13px;max-width:640px}
+  .hscore{text-align:right;white-space:nowrap}
+  .hscore .num{font-size:52px;font-weight:800;line-height:.95}
+  .hscore .num small{font-size:16px;color:var(--muted);font-weight:400}
+  .hscore .badge{display:inline-block;margin-top:8px;padding:5px 13px;border-radius:999px;font-size:12.5px;font-weight:700;color:#fff;background:var(--exemplary)}
+  .hscore .badge.capped{background:var(--nominal)}
+  .lead{font-size:15px;line-height:1.7;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);
+    border-radius:0 10px 10px 0;padding:14px 18px;margin:20px 0 6px}
+  .trend{color:var(--muted);font-size:12.5px;margin-top:10px}
+  .trend b{color:var(--fg)}
+  .up{color:var(--exemplary);font-weight:700}.down{color:var(--nominal);font-weight:700}.flat{color:var(--muted);font-weight:700}
+
+  /* 섹션 제목 */
+  h2{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:46px 0 4px}
+  h2 + .h2sub{font-size:18px;font-weight:700;margin:0 0 18px}
+
+  /* 5지표 요약 카드 */
+  .cards{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+  .scard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;box-shadow:var(--shadow);position:relative}
+  .scard .cn{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700}
+  .scard .cn .b{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:5px;background:var(--accent);color:#fff;font-size:11px;font-weight:700}
+  .scard .sc{font-size:30px;font-weight:800;line-height:1.1;margin:8px 0 2px}
+  .scard .sc small{font-size:12px;color:var(--muted);font-weight:400}
+  .scard .band{font-size:11px;color:var(--muted)}
+  .scard .bar{height:5px;border-radius:3px;background:var(--line);overflow:hidden;margin:8px 0 9px}
+  .scard .bar>i{display:block;height:100%;background:currentColor}
+  .scard .mean{font-size:12px;color:var(--muted);line-height:1.5}
+  .scard .key{position:absolute;top:12px;right:12px;font-size:9.5px;font-weight:700;color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:0 4px;letter-spacing:.02em}
+  .lvl-exemplary{color:var(--exemplary)}.lvl-strong{color:var(--strong)}.lvl-adequate{color:var(--adequate)}
+  .lvl-partial{color:var(--partial)}.lvl-nominal,.lvl-absent{color:var(--nominal)}
+
+  /* 지표별 상세 */
+  .mrow{display:flex;gap:20px;padding:18px 4px;border-top:1px solid var(--line)}
+  .mrow:last-child{border-bottom:1px solid var(--line)}
+  .mrow .ms{flex:0 0 84px;text-align:center}
+  .mrow .ms .mn{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:5px;background:var(--accent);color:#fff;font-size:12px;font-weight:700;margin-bottom:6px}
+  .mrow .ms .v{font-size:30px;font-weight:800;line-height:1}
+  .mrow .ms .v small{font-size:11px;color:var(--muted);font-weight:400}
+  .mrow .ms .band{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+  .mrow .mb{flex:1;min-width:0}
+  .mrow .mname{font-size:15px;font-weight:700}
+  .mrow .mname .key{font-size:10px;font-weight:700;color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:0 5px;margin-left:8px;vertical-align:2px}
+  .mrow .mmean{font-size:12.5px;color:var(--muted);margin:2px 0 8px}
+  .mrow .mev{font-size:13.5px;line-height:1.7}
+
+  /* 근거 수치 카드 */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:6px 0 16px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .stat b{display:block;font-size:30px;font-weight:800;line-height:1}
+  .stat .nm{font-size:13px;font-weight:700;margin-top:6px}
+  .stat .ds{font-size:12px;color:var(--muted);margin-top:2px}
+
+  /* 표 */
+  .tablenote{font-size:12.5px;color:var(--muted);margin:0 0 12px;line-height:1.6}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:4px 0}
+  th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:11.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.03em;background:var(--card)}
+  tbody tr:nth-child(even){background:rgba(127,127,127,.035)}
+  tbody tr.hi{background:rgba(22,163,74,.07)}
+  tbody tr.grp td{background:rgba(79,70,229,.10);color:var(--accent);font-weight:700;font-size:12.5px;
+    letter-spacing:.02em;border-bottom:1px solid var(--line);padding:7px 11px}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;background:var(--card);padding:1px 5px;border-radius:4px;white-space:nowrap}
+  .who{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--fg);white-space:nowrap}
+  .q{font-weight:600} .cat{font-size:11px;color:var(--muted)}
+  .pill{display:inline-block;font-size:11.5px;font-weight:800;padding:3px 11px;border-radius:6px;color:#fff;white-space:nowrap;letter-spacing:.01em}
+  .pill.hit,.pill.match{background:var(--exemplary)} .pill.partial,.pill.unv{background:var(--adequate)} .pill.miss,.pill.drift{background:var(--nominal)}
+  /* 결과를 한눈에 — 행을 결과 색으로 옅게 + 왼쪽 굵은 띠 */
+  tbody tr.r-hit td{background:rgba(22,163,74,.06)} tbody tr.r-partial td{background:rgba(217,119,6,.085)} tbody tr.r-miss td{background:rgba(220,38,38,.075)}
+  tbody tr.r-hit td:first-child{box-shadow:inset 3px 0 0 var(--exemplary)}
+  tbody tr.r-partial td:first-child{box-shadow:inset 3px 0 0 var(--adequate)}
+  tbody tr.r-miss td:first-child{box-shadow:inset 3px 0 0 var(--nominal)}
+
+  /* 할 일 / 총평 */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .panel h3{font-size:14px;margin:0 0 10px}
+  ul{padding-left:18px;margin:6px 0} li{margin:5px 0;font-size:13.5px;line-height:1.6}
+  .verdict{background:var(--card);border-left:4px solid var(--accent);padding:16px 18px;border-radius:0 10px 10px 0;font-size:14.5px;line-height:1.7;margin-top:18px}
+  footer{margin-top:48px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:16px;line-height:1.7}
+  @media (max-width:820px){ .cards{grid-template-columns:repeat(2,1fr)} .stats,.grid2{grid-template-columns:1fr} .hscore{text-align:left} header{align-items:flex-start} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ───────── 한눈에 ───────── -->
+  <header>
+    <div class="htitle">
+      <h1>위키 평가 — {{WIKI_NAME}}</h1>
+      <div class="sub">{{DATE}} · 엔진 {{ENGINE_VERSION}} · {{HEADLINE_CONTEXT}} 다른 위키와 비교하지 않고 이 위키 하나만 본다.</div>
+    </div>
+    <div class="hscore">
+      <div class="num lvl-strong">{{COMPOSITE}}<small>/10</small></div>
+      <span class="badge">{{GATING_LABEL}}</span><!-- 핵심(답변력·정확성)이 무너지면 class="badge capped" + "점수 묶임" -->
+    </div>
+  </header>
+
+  <div class="lead">
+    {{LEAD_PLAIN_SUMMARY}}<!-- 비전문가가 읽는 한 문단 결론: 무엇이 좋아졌나, 무엇을 새로 찾았나 -->
+    <div class="trend">{{TREND_LINE}} 이번 변동: 답변력 {{D1}} · 정확성 {{D2}} · 연결성 {{D3}} · 유지 {{D4}} · 가독성 {{D5}}.</div>
+  </div>
+
+  <!-- ───────── 5지표 한눈에 ───────── -->
+  <h2>한눈에</h2>
+  <div class="h2sub">5가지 핵심 지표</div>
+  <div class="cards">
+    <div class="scard"><span class="key">핵심</span>
+      <div class="cn"><span class="b">1</span>답변력</div>
+      <div class="sc lvl-strong">{{M1}}<small>/10</small></div><div class="band">{{M1_BAND}}</div>
+      <div class="bar lvl-strong"><i style="width:{{M1_PCT}}%"></i></div>
+      <div class="mean">물어보면 위키 안에서 <b>바로 답이 나오는가</b> (매번 원본을 다시 안 뒤짐)</div></div>
+    <div class="scard"><span class="key">핵심</span>
+      <div class="cn"><span class="b">2</span>정확성</div>
+      <div class="sc lvl-strong">{{M2}}<small>/10</small></div><div class="band">{{M2_BAND}}</div>
+      <div class="bar lvl-strong"><i style="width:{{M2_PCT}}%"></i></div>
+      <div class="mean">그 답이 <b>실제 코드·문서와 맞는가</b> (위키는 원본의 거울)</div></div>
+    <div class="scard">
+      <div class="cn"><span class="b">3</span>연결성</div>
+      <div class="sc lvl-strong">{{M3}}<small>/10</small></div><div class="band">{{M3_BAND}}</div>
+      <div class="bar lvl-strong"><i style="width:{{M3_PCT}}%"></i></div>
+      <div class="mean">관련 내용이 <b>서로 이어지고</b>, 어긋나는 부분이 드러나 있는가</div></div>
+    <div class="scard">
+      <div class="cn"><span class="b">4</span>유지 편의성</div>
+      <div class="sc lvl-strong">{{M4}}<small>/10</small></div><div class="band">{{M4_BAND}}</div>
+      <div class="bar lvl-strong"><i style="width:{{M4_PCT}}%"></i></div>
+      <div class="mean">사람이 AI가 고친 것을 <b>싸고 쉽게 검수·신뢰</b>할 수 있는가</div></div>
+    <div class="scard">
+      <div class="cn"><span class="b">5</span>가독성</div>
+      <div class="sc lvl-strong">{{M5}}<small>/10</small></div><div class="band">{{M5_BAND}}</div>
+      <div class="bar lvl-strong"><i style="width:{{M5_PCT}}%"></i></div>
+      <div class="mean">사람이 <b>실제로 읽기 좋은가</b> (구조·표·그림·문장)</div></div>
+  </div>
+
+  <!-- ───────── 지표별 상세 ───────── -->
+  <h2>자세히</h2>
+  <div class="h2sub">지표별 근거</div>
+  <div class="mrow">
+    <div class="ms"><span class="mn">1</span><div class="v lvl-strong">{{M1}}<small>/10</small></div><span class="band">{{M1_BAND}}</span></div>
+    <div class="mb"><div class="mname">답변력<span class="key">핵심</span></div>
+      <div class="mmean">물어보면 위키 안에서 바로 답이 나오는가</div>
+      <div class="mev">{{M1_EVIDENCE}}</div></div></div>
+  <div class="mrow">
+    <div class="ms"><span class="mn">2</span><div class="v lvl-strong">{{M2}}<small>/10</small></div><span class="band">{{M2_BAND}}</span></div>
+    <div class="mb"><div class="mname">정확성<span class="key">핵심</span></div>
+      <div class="mmean">그 답이 실제 코드·문서와 맞는가</div>
+      <div class="mev">{{M2_EVIDENCE}}</div></div></div>
+  <div class="mrow">
+    <div class="ms"><span class="mn">3</span><div class="v lvl-strong">{{M3}}<small>/10</small></div><span class="band">{{M3_BAND}}</span></div>
+    <div class="mb"><div class="mname">연결성</div>
+      <div class="mmean">관련 내용이 서로 이어지고, 어긋남이 드러나 있는가</div>
+      <div class="mev">{{M3_EVIDENCE}}</div></div></div>
+  <div class="mrow">
+    <div class="ms"><span class="mn">4</span><div class="v lvl-strong">{{M4}}<small>/10</small></div><span class="band">{{M4_BAND}}</span></div>
+    <div class="mb"><div class="mname">유지 편의성</div>
+      <div class="mmean">사람이 AI 편집을 싸고 쉽게 검수·신뢰할 수 있는가</div>
+      <div class="mev">{{M4_EVIDENCE}}</div></div></div>
+  <div class="mrow">
+    <div class="ms"><span class="mn">5</span><div class="v lvl-strong">{{M5}}<small>/10</small></div><span class="band">{{M5_BAND}}</span></div>
+    <div class="mb"><div class="mname">가독성</div>
+      <div class="mmean">사람이 실제로 읽기 좋은가</div>
+      <div class="mev">{{M5_EVIDENCE}}</div></div></div>
+
+  <!-- ───────── 근거 1: 질문 테스트 (지표 1 답변력) ───────── -->
+  <h2>근거 · 답변력</h2>
+  <div class="h2sub">실제로 사람처럼 물어봤다</div>
+  <!-- 분모는 전부 20(=물어본 개수)으로 통일한다. 큰 숫자에 N/20을 그대로 노출해 헷갈리지 않게. -->
+  <div class="stats">
+    <div class="stat"><b class="lvl-strong">{{ANSWERED}}<small style="font-size:14px;color:var(--muted)">/20</small></b><div class="nm">답함 ({{ANSWERED_PCT}})</div><div class="ds">물어본 20개 중 위키에 답이 있던 질문 수.</div></div>
+    <div class="stat"><b class="lvl-strong">{{BULLSEYE}}<small style="font-size:14px;color:var(--muted)">/20</small></b><div class="nm">바로 답함 ({{BULLSEYE_PCT}})</div><div class="ds">20개 중 한 페이지로 바로 답한 질문 수.</div></div>
+    <div class="stat"><b>{{ASSEMBLY}}</b><div class="nm">펼친 쪽수</div><div class="ds">답한 질문당 평균 펼친 페이지. 낮을수록 좋음.</div></div>
+    <div class="stat"><b class="lvl-strong">{{CORRECT}}<small style="font-size:14px;color:var(--muted)">/20</small></b><div class="nm">맞음 ({{CORRECT_PCT}})</div><div class="ds">20개 중 코드와 대조해 맞은 질문 수.</div></div>
+  </div>
+  <p class="tablenote">아래 <b>20개</b> 질문은 <b>위키를 보지 않고 원본 코드·문서에서만</b>, 5가지 입장의 사람(서비스 이용자·기획자·운영/CS·FE·BE 개발자)이 실제로 던질 법한 문장으로 만들었다(입장당 대략 4개). 위키를 미리 보고 만들면 답할 수 있는 것만 골라 묻게 되어 점수가 부풀기 때문이다. 같은 20개를 다음 평가에서도 그대로 쓴다. <b>입장별로 묶어</b> 보여준다.</p>
+  <table>
+    <thead><tr><th>질문</th><th style="width:96px">결과</th><th style="width:72px">펼친 쪽수</th><th style="width:30%">위키가 준 답</th><th style="width:160px">출처</th></tr></thead>
+    <!-- 입장마다 <tbody> 하나. 첫 행은 그룹 헤더(.grp), 그 아래 질문 행들.
+         질문 행엔 결과 클래스 r-hit / r-partial / r-miss 를 붙여 행 전체가 색으로 구분되게 한다(badge가 한눈에).
+         칸: 질문(.q + 유형 .cat) / 결과 pill / 펼친 쪽수 / 답 / 출처. -->
+    <tbody>
+      <tr class="grp"><td colspan="5">서비스 이용자 · {{N_USER}}문항</td></tr>
+      <tr class="r-hit"><td><span class="q">{{Q_TEXT}}</span> <span class="cat">· 단일 사실</span></td><td><span class="pill hit">바로 답함</span></td><td>1쪽</td><td>{{Q_ANSWER}}</td><td><code>page.md:line</code></td></tr>
+      <!-- … 이 입장의 나머지 질문 … -->
+    </tbody>
+    <tbody>
+      <tr class="grp"><td colspan="5">기획자 · {{N_PM}}문항</td></tr>
+      <tr class="r-partial"><td><span class="q">{{Q_TEXT}}</span> <span class="cat">· 정책·수치</span></td><td><span class="pill partial">2장 모아서</span></td><td>2쪽</td><td>{{Q_ANSWER}}</td><td><code>page.md:line</code></td></tr>
+    </tbody>
+    <tbody>
+      <tr class="grp"><td colspan="5">운영/CS · {{N_OPS}}문항</td></tr>
+      <tr class="r-miss"><td><span class="q">{{Q_TEXT}}</span> <span class="cat">· 단일 사실</span></td><td><span class="pill miss">위키에 없음</span></td><td>—</td><td>{{Q_ANSWER}}</td><td>—</td></tr>
+    </tbody>
+    <tbody>
+      <tr class="grp"><td colspan="5">FE 개발자 · {{N_FE}}문항</td></tr>
+      <tr class="r-hit"><td><span class="q">{{Q_TEXT}}</span> <span class="cat">· 흐름</span></td><td><span class="pill hit">바로 답함</span></td><td>1쪽</td><td>{{Q_ANSWER}}</td><td><code>page.md:line</code></td></tr>
+    </tbody>
+    <tbody>
+      <tr class="grp"><td colspan="5">BE 개발자 · {{N_BE}}문항</td></tr>
+      <tr class="r-hit"><td><span class="q">{{Q_TEXT}}</span> <span class="cat">· 코드대조</span></td><td><span class="pill hit">바로 답함</span></td><td>1쪽</td><td>{{Q_ANSWER}}</td><td><code>page.md:line</code></td></tr>
+    </tbody>
+  </table>
+
+  <!-- ───────── 근거 2: 정확성 (지표 2) ───────── -->
+  <h2>근거 · 정확성</h2>
+  <div class="h2sub">위키 주장 vs 실제 코드 · 어긋난 비율 {{DRIFT_RATE}}</div>
+  <p class="tablenote">위키가 스스로 달아 둔 경고를 그대로 믿지 않고, 구체적인 주장 8~12개를 골라 <b>실제 코드를 직접 열어</b> 맞는지 확인했다.</p>
+  <table>
+    <thead><tr><th style="width:34%">위키가 주장하는 것</th><th>위키 위치</th><th>실제 코드 (진실)</th><th style="width:110px">판정</th></tr></thead>
+    <tbody>
+      <!-- 판정 pill: match(일치) / drift(어긋남) / unv(확인불가) -->
+      <tr><td>{{CLAIM_1}}</td><td><code>page.md:line</code></td><td><code>source:line</code></td><td><span class="pill match">일치</span></td></tr>
+      <!-- … 단정 8~12개 행 … -->
+    </tbody>
+  </table>
+
+  <!-- ───────── 할 일 + 총평 ───────── -->
+  <h2>다음</h2>
+  <div class="h2sub">고쳐야 할 것 · 총평</div>
+  <div class="grid2">
+    <div class="panel"><h3>지금 바로 고치면 좋은 것</h3>
+      <ul>
+        <li><b>{{FIX1_AXIS}}:</b> {{FIX1}}</li><!-- 가능하면 처방 한 개씩, 어느 지표를 올리는지 -->
+        <li><b>{{FIX2_AXIS}}:</b> {{FIX2}}</li>
+        <!-- … -->
+      </ul></div>
+    <div class="panel"><h3>지금 어려서인가, 구조 문제인가</h3>
+      <p style="font-size:13.5px;line-height:1.7;margin:6px 0">{{YOUNG_VS_STRUCTURAL}}</p></div>
+  </div>
+  <div class="verdict">{{ONE_LINE_VERDICT}}</div>
+
+  <footer>
+    질문은 위키를 보지 않은 별도 작업자가 원본 코드에서만 만들었고(5개 입장으로 20개), 답은 위키만 읽은 또 다른 작업자가 했으며, 채점은 원본 코드와 직접 대조했다.
+    이 평가는 위키가 스스로 달아 둔 경고를 그대로 믿지 않고 원본과 직접 대조해 채점했다.
+    점수 추세는 <code>grep "evaluate" log.md</code>, 되돌리려면 <code>git revert</code>.
+  </footer>
+
+</div>
+</body>
+</html>

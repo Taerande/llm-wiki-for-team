@@ -14,7 +14,7 @@ ingest는 **더한다** (새 페이지·새 링크·새 dangling). 그냥 두면
 - **끊는다 (de-link)** — 영영 안 만들 dangling은 평문으로 강등 (깨진 약속 회수).
 - **메운다 (promote)** — 자주 참조되는 dangling은 ingest 0순위로 승격.
 
-> 판단 기준: lint 후 위키가 **더 적은 페이지로 같은 현실을 더 정확히** 덮으면 성공. "페이지가 늘었다 = 좋다"가 아니다. 매 lint는 **추가분(ingest) 대비 솎아낸 양**을 보고한다(§7 성장 원장).
+> 판단 기준: lint 후 위키가 **더 적은 페이지로 같은 현실을 더 정확히** 덮으면 성공. "페이지가 늘었다 = 좋다"가 아니다. 매 lint는 **추가분(ingest) 대비 솎아낸 양**을 보고한다(최종 보고의 성장 원장 — baseline은 git의 직전 lint 커밋).
 
 ## 위험도 분류
 
@@ -23,7 +23,7 @@ ingest는 **더한다** (새 페이지·새 링크·새 dangling). 그냥 두면
 | 폴더 이동 (이름 유지) | 낮음 | 자동 (Obsidian이 link 자동 resolve) |
 | 본문 wiki link 갱신 (옛→새 이름) | 낮음 | 자동 |
 | `related` frontmatter 갱신 | 낮음 | 자동 |
-| `index.md` / `log.md` 갱신 | 낮음 | 자동 |
+| `index.md` 갱신 | 낮음 | 자동 |
 | YAML 안전 위반 교정 | 낮음 | 자동 |
 | **reflexive dangling de-link** (`[[X]]`→평문 `X`, X는 1~2회·소스 없음·미래계획 아님) | 중간 | 자동 (별도 commit, 목록 보고) |
 | 페이지 이름 변경 (rename) | 중간 | 자동 (별도 commit) |
@@ -126,24 +126,13 @@ commit 4: lint(merge|split) 합병/분할 — 옛→새
 
 **기준은 페이지 수가 아니라 의미적 응집도.** 신호: N장이 서로 cross-link / 공통 tags / sources 경로 패턴 일치 / 본문 도메인 용어 반복. 응집 약하면 이동 X. 의심스러우면 평면 유지.
 
-### 5. log.md append
-
-```
-## [YYYY-MM-DD] lint | 자동 점검 — N건 처리
-- yaml 교정: M장 / 폴더 재구조화: 군집명 → pages/도메인/하위/, K장 이동
-- 이름 변경: 옛→새 (영향 J장) / 합병·분할: ...
-- 매우 높음 항목 (사람 검토 필요): L건
-커밋: abc1234, def5678, ...
-dangling 처분: promote P / de-link D / keep K (잔여 = P+K, 0 아님이 정상) · 회귀(링크 깸) 0
-```
-
-### 6. 최종 보고 (사용자에게)
+### 5. 최종 보고 (사용자에게)
 
 ```
 ✅ 위키 자동 lint 완료
 
 📊 성장 원장 (추가 ↔ 솎아냄 균형) — 단조 증가 감시
-- 지난 lint 이후: 페이지 +A / -B (순 ΔP), dangling +C / 해소 -D (순 Δd)
+- 지난 lint 이후(git의 직전 `lint(...)` 커밋 기준): 페이지 +A / -B (순 ΔP), dangling +C / 해소 -D (순 Δd)
 - 해석: 순증만 크고 솎아냄 0이면 "accretion 경고" — 합병/은퇴/de-link를 적극 했는가 자문
 
 🔧 이번 처리: de-link E건 / 합병·은퇴 실행 F건·제안 G건 / yaml·링크·구조 교정 H장 / 커밋 N개
@@ -167,5 +156,4 @@ git log로 검토. 거슬리면 git revert <commit>.
 > 1. 전수 스캔(코드블록 전처리 후 dangling 집계 포함)
 > 2. yaml 교정 5장, 폴더화 8장(한 군집), 이름 변경 1건, staleness 3건, 매우 높음 2건 감지
 > 3. 자동 commit 3개 생성, 각 commit 후 회귀 없음 확인(기존 링크 안 깨짐, 실패 시 자동 rollback)
-> 4. log.md append
-> 5. 최종 보고 — "커밋 3개, 영향 14장, dangling 24건 처분(promote 5/de-link 7/keep 12), 회귀 0. staleness 3건·매우 높음 2건은 git log 참고."
+> 4. 최종 보고 — "커밋 3개, 영향 14장, dangling 24건 처분(promote 5/de-link 7/keep 12), 회귀 0. staleness 3건·매우 높음 2건은 git log 참고."

@@ -38,7 +38,7 @@
 
 **쓰기 규율은 `ingest`를 그대로 따른다** (절차 복제 없음):
 - **어디에** (ingest §1·§3): 먼저 `index.md` 확인 → 기존 페이지 보강이 기본. 사실들이 여러 주제를 가로지르면 *분해 후 분산*(영향 페이지들에 나눠 박음). 정말 새 주제이거나 N장으로 가는 입구면 새 페이지(또는 색인 페이지) — 그 외 외딴 bolt-on 적체 금지.
-- **어떻게** (ingest §5·§6): frontmatter·파일명·type은 `SCHEMA.md`, 역링크(cross-link), `index.md`/`log.md` 흔적.
+- **어떻게** (ingest §5·§6): frontmatter·파일명·type은 `SCHEMA.md`, 역링크(cross-link), `index.md` 흔적. **종합이 기존 어느 type에도 안 맞으면** 근처 type에 욱여넣지 말고 ingest와 같은 type-추가 경로(`.engine/SCHEMA-CORE.md` §1)를 탄다 — query 종합도 새 *종류*(비교·매트릭스·색인 등)를 낳을 수 있다.
 
 **query만의 주의 3가지** (ingest와 다른 점):
 1. **답을 탈맥락화하라.** 답은 질문자에게 쓴 대화체다 — file-back 전에 "물으신 X는…"·grill 흔적을 걷어내고 **시간 무관한 위키 산문**으로 다시 쓴다.

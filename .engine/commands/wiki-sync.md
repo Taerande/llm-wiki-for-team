@@ -1,6 +1,6 @@
 # wiki-sync — 엔진 업스트림 갱신
 
-엔진(원칙·연산·중립 규약·작성 보조)의 최신 버전을 이 위키에 반영한다. **엔진 소유 파일만 덮고, 프로젝트 소유(`SCHEMA.md`·`pages/`·`index.md`·`log.md`·`wiki-setting.yaml`)는 절대 안 건드린다.** git pull이 아니라 *선택 복사*다 — 그래서 네 작업물이 안 날아간다.
+엔진(원칙·연산·중립 규약·작성 보조)의 최신 버전을 이 위키에 반영한다. **엔진 소유 파일만 덮고, 프로젝트 소유(`SCHEMA.md`·`pages/`·`index.md`·`wiki-setting.yaml`)는 절대 안 건드린다.** git pull이 아니라 *선택 복사*다 — 그래서 네 작업물이 안 날아간다.
 
 > 트리거: "엔진 업데이트해줘", "wiki-sync", "/wiki-sync".
 
@@ -22,7 +22,7 @@ git clone --depth 1 <engine-source> <temp>/llm-wiki-upstream
 업스트림의 **`.engine-manifest`** 가 덮어도 되는 경로 목록이다. 그 목록의 파일/폴더만 임시 clone에서 현재 위키로 복사한다:
 
 - 복사 대상(예): `AGENTS.md` · `.engine/SCHEMA-CORE.md` · `.engine/commands/` · `.claude/` · `.cursor/` · `CLAUDE.md` · `ENGINE-VERSION` · `.engine-manifest`.
-- **절대 안 건드림**: `SCHEMA.md` · `pages/` · `index.md` · `log.md` · `wiki-setting.yaml` · `_attachments/` · `inbox/` · `README.md` · `.gitignore`.
+- **절대 안 건드림**: `SCHEMA.md` · `pages/` · `index.md` · `wiki-setting.yaml` · `_attachments/` · `inbox/` · `README.md` · `.gitignore`.
 - manifest에 없지만 업스트림에서 바뀐 엔진-인접 파일(README·.gitignore 등)은 **자동 복사하지 말고** "업스트림에서 변경됨 — 수동 검토" 로 보고만.
 
 > 안전 점검: 복사 전에 `git status`가 깨끗한지 확인(미커밋 변경 있으면 사용자에게 먼저 commit/stash 안내). 복사 후 변경 파일을 `git diff`로 요약.

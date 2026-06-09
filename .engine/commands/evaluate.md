@@ -55,13 +55,13 @@ EVAL-GUIDE §3.3을 실행한다. **질문이 위키나 평가자 기억에서 �
 
 ## 8. file-back — 추적 가능하게 (반복 평가의 핵심)
 
-- **전체 리포트** → `eval/<YYYY-MM-DD>-eval.html` (폴더 없으면 생성). **`.engine/eval-report-template.html`(self-contained·의존성 0)을 복제해 `{{토큰}}`·예시 행을 실제 데이터로 채운다** — EVAL-GUIDE §4 형식: 다섯 질문 점수 카드 + 질의 배터리 스코어보드 + 코드 대조 표 + 조심신호 + 처방 + 총평 + **이번 고정 질문 세트**(재현용). 인라인 CSS만이라 브라우저에서 오프라인으로 그대로 열린다. (위키 페이지가 아니라 *생성 스냅샷*이라 HTML — grep/diff가 필요한 추세는 아래 `log.md` 한 줄이 담당.)
+- **전체 리포트** → `eval/<YYYY-MM-DD>-eval.html` (폴더 없으면 생성). **`.engine/eval-report-template.html`(self-contained·의존성 0)을 복제해 `{{토큰}}`·예시 행을 실제 데이터로 채운다** — EVAL-GUIDE §4 형식: 다섯 질문 점수 카드 + 질의 배터리 스코어보드 + 코드 대조 표 + 조심신호 + 처방 + 총평 + **이번 고정 질문 세트**(재현용). 인라인 CSS만이라 브라우저에서 오프라인으로 그대로 열린다. (위키 페이지가 아니라 *생성 스냅샷*이라 HTML — grep/diff가 필요한 추세는 아래 `eval/log.md` 한 줄이 담당.)
   - **사람이 읽는 문서다 — jargon 최대한 배제(EVAL-GUIDE §4 용어표).** `HIT/drift/gating/orphan/probe` 같은 내부 용어를 본문에 그대로 쓰지 말고 평이한 말로(영어를 쓰면 *쉬운* 영어로). 다섯 질문 점수와 "코드와 맞는가"가 **한눈에** 보여야 한다.
   - **질의 스코어보드엔 질문 문장을 그대로** 싣는다(`Q1 단일사실` 같은 라벨로 줄이지 마라) + **입장별로 묶어서**(그룹 헤더 `서비스 이용자 · N문항` 아래 그 입장 질문들). 답 요약·증거도 약어 나열 말고 사람 말로.
-- **`log.md`에 한 줄** (greppable 추세):
+- **`eval/log.md`에 한 줄** (greppable 추세, eval 폴더에 함께 — root `log.md`는 폐지됨):
   `## [YYYY-MM-DD] evaluate | 점수 1:N.N 2:N.N 3:N.N 4:N.N 5:N.N · 종합 N.N/10 · hit율 X% · drift Y% · gating: 무/유`
 - **git commit** `evaluate: <날짜> 자가평가 — 1..5 / hit율 / drift`. 거슬리면 `git revert`.
-- **추세 보기**: `grep "evaluate" log.md` 로 회차별 점수 흐름.
+- **추세 보기**: `grep "evaluate" eval/log.md` 로 회차별 점수 흐름.
 
 > eval 산출물(`eval/`)은 **프로젝트 소유** — `wiki-sync`가 건드리지 않는다(`.engine-manifest` 참고).
 
@@ -81,4 +81,4 @@ EVAL-GUIDE §3.3을 실행한다. **질문이 위키나 평가자 기억에서 �
 > 3. 단정 12개 원본 대조 → drift 0%
 > 4. `lint` 스캔(읽기전용) · git 검수성 · 가독성 표본
 > 5. 다섯 질문 채점 1:6.8 · 2:9.2 · 3:8.8 · 4:7.0 · 5:8.5 · 종합 8.0, gating 무, "질문1은 아직 안 들어온 자료 1건 넣으면 +"
-> 6. 템플릿 채워 `eval/2026-06-04-eval.html` 저장 + `log.md` 한 줄 + `evaluate:` commit. 추세는 `grep`로.
+> 6. 템플릿 채워 `eval/2026-06-04-eval.html` 저장 + `eval/log.md` 한 줄 + `evaluate:` commit. 추세는 `grep`로.
